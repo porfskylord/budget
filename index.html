@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --card-hover: #273449;
+          --border: #334155;
+          --text: #f8fafc;
+          --muted: #94a3b8;
+          --accent: #3b82f6;
+          --accent-hover: #2563eb;
+          --success: #10b981;
+          --danger: #ef4444;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          background: var(--bg);
+          color: var(--text);
+          font-family: Inter, system-ui, sans-serif;
+          min-height: 100vh;
+        }
+
+        .wrap {
+          max-width: 1300px;
+          margin: auto;
+          padding: 24px;
+        }
+
+        .card {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          padding: 20px;
+          margin-bottom: 18px;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+        }
+
+        .section-label {
+          font-size: 15px;
+          font-weight: 600;
+          color: #cbd5e1;
+          margin-bottom: 14px;
+          text-transform: uppercase;
+          letter-spacing: .5px;
+        }
+
+        .row2,
+        .row3 {
+          display: grid;
+          gap: 15px;
+          margin-bottom: 15px;
+        }
+
+        .row2 {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .row3 {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .field {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .field label {
+          color: var(--muted);
+          font-size: 13px;
+          font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+          width: 100%;
+          background: #0f172a;
+          border: 1px solid var(--border);
+          color: var(--text);
+          padding: 12px 14px;
+          border-radius: 10px;
+          font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+          outline: none;
+          border-color: var(--accent);
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
+        }
+
+        .quick-btns {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .qbtn {
+          padding: 8px 14px;
+          border: none;
+          border-radius: 999px;
+          background: #334155;
+          color: #e2e8f0;
+          cursor: pointer;
+          transition: .25s;
+        }
+
+        .qbtn:hover {
+          background: #475569;
+          transform: translateY(-2px);
+        }
+
+        .qbtn.active {
+          background: var(--accent);
+          color: white;
+        }
+
+        .add-btn {
+          width: 100%;
+          padding: 14px;
+          border: none;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #2563eb, #3b82f6);
+          color: white;
+          font-weight: 600;
+          font-size: 15px;
+          cursor: pointer;
+          transition: .25s;
+        }
+
+        .add-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px rgba(37, 99, 235, .35);
+        }
+
+        .log-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 15px;
+        }
+
+        .log-title {
+          font-size: 18px;
+          font-weight: 700;
+        }
+
+        .log-actions {
+          display: flex;
+          gap: 10px;
+        }
+
+        .action-btn {
+          padding: 10px 14px;
+          border: none;
+          border-radius: 10px;
+          background: #334155;
+          color: white;
+          cursor: pointer;
+        }
+
+        .action-btn:hover {
+          background: #475569;
+        }
+
+        .action-btn.danger {
+          background: rgba(239, 68, 68, .15);
+          color: #f87171;
+        }
+
+        .action-btn.danger:hover {
+          background: rgba(239, 68, 68, .25);
+        }
+
+        .log-table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+
+        .log-table th {
+          background: #111827;
+          color: #94a3b8;
+          text-align: left;
+          padding: 14px;
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: .5px;
+        }
+
+        .log-table td {
+          padding: 14px;
+          border-top: 1px solid #334155;
+        }
+
+        .log-table tbody tr {
+          transition: .2s;
+        }
+
+        .log-table tbody tr:hover {
+          background: #273449;
+        }
+
+        .cat-badge {
+          padding: 6px 12px;
+          border-radius: 999px;
+          font-size: 12px;
+          font-weight: 600;
+        }
+
+        .del-btn {
+          background: none;
+          border: none;
+          color: #94a3b8;
+          cursor: pointer;
+        }
+
+        .del-btn:hover {
+          color: #ef4444;
+        }
+
+        .totals {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 15px;
+          margin-top: 18px;
+        }
+
+        .total-card {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 20px;
+          text-align: center;
+        }
+
+        .total-label {
+          color: var(--muted);
+          font-size: 13px;
+          margin-bottom: 8px;
+        }
+
+        .total-value {
+          font-size: 28px;
+          font-weight: 700;
+          color: white;
+        }
+
+        .empty-state {
+          text-align: center;
+          padding: 50px 20px;
+          color: var(--muted);
+        }
+
+        .csv-box {
+          background: #020617;
+          color: #22c55e;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 15px;
+          margin-top: 15px;
+          font-family: monospace;
+        }
+
+        .instructions {
+          margin-top: 15px;
+          background: #172554;
+          border-left: 4px solid #3b82f6;
+          padding: 15px;
+          border-radius: 10px;
+          color: #cbd5e1;
+        }
+
+        .toast {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: #10b981;
+          color: white;
+          padding: 12px 18px;
+          border-radius: 10px;
+          box-shadow: 0 8px 25px rgba(0, 0, 0, .3);
+        }
+
+        @media (max-width:768px) {
+
+          .row2,
+          .row3,
+          .totals {
+            grid-template-columns: 1fr;
+          }
+
+          .log-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+          }
+
+          .log-actions {
+            width: 100%;
+          }
+
+          .action-btn {
+            flex: 1;
+          }
+
+          .log-table {
+            display: block;
+            overflow-x: auto;
+          }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <div style="margin-bottom:20px">
+        <h1 style="font-size:32px;font-weight:700">
+            💰 Expense Tracker
+        </h1>
+        <p style="color:#94a3b8;margin-top:6px">
+            Track daily spending, analyze expenses and export to Excel.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="section-label"><i class="ti ti-pencil" aria-hidden="true"></i> quick-add expense</div>
+
+        <div class="quick-btns" id="quickBtns">
+            <button class="qbtn" onclick="quickFill('Chicken 500g','Food',130)">Chicken ₹130</button>
+            <button class="qbtn" onclick="quickFill('Eggs 30 pcs (home)','Food',205)">Eggs tray ₹205</button>
+            <button class="qbtn" onclick="quickFill('Eggs office (4 pcs)','Food',40)">Office eggs ₹40</button>
+            <button class="qbtn" onclick="quickFill('Metro commute','Travel',100)">Metro ₹100</button>
+            <button class="qbtn" onclick="quickFill('Vegetables','Food',50)">Veg ₹50</button>
+            <button class="qbtn" onclick="quickFill('WiFi bill','Bills',799)">WiFi ₹799</button>
+            <button class="qbtn" onclick="quickFill('Mobile recharge','Bills',299)">Mobile ₹299</button>
+            <button class="qbtn" onclick="quickFill('SIP investment','Savings',5000)">SIP ₹5000</button>
+            <button class="qbtn" onclick="quickFill('Office lunch','Food',80)">Lunch ₹80</button>
+            <button class="qbtn" onclick="quickFill('Evening snacks','Food',30)">Snacks ₹30</button>
+        </div>
+
+        <div class="row3">
+            <div class="field">
+                <label>Date</label>
+                <input type="date" id="expDate">
+            </div>
+            <div class="field">
+                <label>Category</label>
+                <select id="expCat">
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Savings">Savings</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Amount (₹)</label>
+                <input type="number" id="expAmt" placeholder="0" min="0">
+            </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px">
+            <label>Description</label>
+            <input type="text" id="expDesc" placeholder="e.g. Chicken 500g from market">
+        </div>
+
+        <button class="add-btn" onclick="addExpense()">
+            <i class="ti ti-plus" aria-hidden="true"></i> Add to log
+        </button>
+    </div>
+
+    <div class="log-section">
+        <div class="log-header">
+            <span class="log-title" id="logTitle">Expense log (0 entries)</span>
+            <div class="log-actions">
+                <button class="action-btn" onclick="toggleCSV()"><i class="ti ti-clipboard-copy" aria-hidden="true"></i> Copy
+                    for Excel</button>
+                <button class="action-btn danger" onclick="clearAll()"><i class="ti ti-trash" aria-hidden="true"></i> Clear
+                    all</button>
+            </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+            <div id="logContainer">
+                <div class="empty-state"><i class="ti ti-receipt-off" style="font-size:24px;display:block;margin-bottom:8px"
+                                            aria-hidden="true"></i>No expenses yet — add one above or use a quick-add button</div>
+            </div>
+        </div>
+
+        <div class="totals" id="totalsBar" style="display:none">
+            <div class="total-card">
+                <div class="total-label">Total spent</div>
+                <div class="total-value" id="totalSpent">₹0</div>
+            </div>
+            <div class="total-card">
+                <div class="total-label">Today</div>
+                <div class="total-value" id="totalToday">₹0</div>
+            </div>
+            <div class="total-card">
+                <div class="total-label">Entries</div>
+                <div class="total-value" id="totalCount">0</div>
+            </div>
+        </div>
+
+        <div id="csvBox" class="csv-box"></div>
+
+        <div class="instructions">
+            <strong>How to paste into Excel:</strong> Click "Copy for Excel" → open your Budget_Tracker file → go to <em>📝
+            Expense Log</em> → click the first empty cell in column B → paste (Ctrl+V). Rows auto-fill.
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+</div>
+
+<script>
+    const catColors = { Food: 'background:#E2EFDA;color:#375623', Travel: 'background:#BDD7EE;color:#1F3864', Bills: 'background:#FCE4D6;color:#843C0C', Shopping: 'background:#EAE0F3;color:#4B1C71', Health: 'background:#FDEBD0;color:#7E5109', Entertainment: 'background:#FDFCE0;color:#7D6608', Savings: 'background:#D5F5E3;color:#1E8449', Other: 'background:#F2F2F2;color:#595959' };
+    let expenses = [];
+    let csvVisible = false;
+
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    document.getElementById('expDate').value = todayStr();
+
+    function quickFill(desc, cat, amt) {
+      document.getElementById('expDesc').value = desc;
+      document.getElementById('expCat').value = cat;
+      document.getElementById('expAmt').value = amt;
+      document.querySelectorAll('.qbtn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function addExpense() {
+      const date = document.getElementById('expDate').value;
+      const cat = document.getElementById('expCat').value;
+      const desc = document.getElementById('expDesc').value.trim();
+      const amt = parseFloat(document.getElementById('expAmt').value);
+
+      if (!date) { showToast('Please pick a date'); return; }
+      if (!desc) { showToast('Please enter a description'); return; }
+      if (!amt || amt <= 0) { showToast('Please enter a valid amount'); return; }
+
+      expenses.push({ id: Date.now(), date, cat, desc, amt });
+      renderLog();
+
+      document.getElementById('expDesc').value = '';
+      document.getElementById('expAmt').value = '';
+      document.getElementById('expDate').value = todayStr();
+      document.querySelectorAll('.qbtn').forEach(b => b.classList.remove('active'));
+      showToast('Added: ' + desc);
+      if (csvVisible) renderCSV();
+    }
+
+    function renderLog() {
+      const container = document.getElementById('logContainer');
+      if (expenses.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="ti ti-receipt-off" style="font-size:24px;display:block;margin-bottom:8px" aria-hidden="true"></i>No expenses yet</div>';
+        document.getElementById('totalsBar').style.display = 'none';
+        document.getElementById('logTitle').textContent = 'Expense log (0 entries)';
+        return;
+      }
+
+      const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date) || (b.id - a.id));
+      let html = '<table class="log-table"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody>';
+      sorted.forEach(e => {
+        const cs = catColors[e.cat] || catColors.Other;
+        html += `<tr>
+        <td style="font-size:12px;color:var(--color-text-secondary)">${e.date}</td>
+        <td>${e.desc}</td>
+        <td><span class="cat-badge" style="${cs}">${e.cat}</span></td>
+        <td style="text-align:right;font-weight:500">₹${e.amt.toLocaleString('en-IN')}</td>
+        <td><button class="del-btn" onclick="deleteExp(${e.id})" aria-label="Delete"><i class="ti ti-x" aria-hidden="true"></i></button></td>
+      </tr>`;
+      });
+      html += '</tbody></table>';
+      container.innerHTML = html;
+
+      const total = expenses.reduce((s, e) => s + e.amt, 0);
+      const todayTotal = expenses.filter(e => e.date === todayStr()).reduce((s, e) => s + e.amt, 0);
+      document.getElementById('totalSpent').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('totalToday').textContent = '₹' + todayTotal.toLocaleString('en-IN');
+      document.getElementById('totalCount').textContent = expenses.length;
+      document.getElementById('totalsBar').style.display = 'grid';
+      document.getElementById('logTitle').textContent = 'Expense log (' + expenses.length + ' ' + (expenses.length === 1 ? 'entry' : 'entries') + ')';
+    }
+
+    function deleteExp(id) {
+      expenses = expenses.filter(e => e.id !== id);
+      renderLog();
+      if (csvVisible) renderCSV();
+    }
+
+    function clearAll() {
+      if (expenses.length === 0) return;
+      if (confirm('Clear all ' + expenses.length + ' entries?')) {
+        expenses = [];
+        renderLog();
+        document.getElementById('csvBox').style.display = 'none';
+        csvVisible = false;
+      }
+    }
+
+    function renderCSV() {
+      const sorted = [...expenses].sort((a, b) => a.date.localeCompare(b.date));
+      let csv = sorted.map(e => `${e.date}\t${e.cat}\t${e.desc}\t${e.amt}`).join('\n');
+      const box = document.getElementById('csvBox');
+      box.textContent = csv;
+      box.style.display = 'block';
+    }
+
+    function toggleCSV() {
+      if (expenses.length === 0) { showToast('No expenses to copy'); return; }
+      const sorted = [...expenses].sort((a, b) => a.date.localeCompare(b.date));
+      const csv = sorted.map(e => `${e.date}\t${e.cat}\t${e.desc}\t${e.amt}`).join('\n');
+      navigator.clipboard.writeText(csv).then(() => {
+        showToast('Copied! Paste into Expense Log column B in Excel');
+      }).catch(() => {
+        csvVisible = !csvVisible;
+        if (csvVisible) { renderCSV(); }
+        else { document.getElementById('csvBox').style.display = 'none'; }
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+</script>
+</body>
+</html>
